@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.pyc
+app/__pycache__/
+
+# Entornos virtuales
+venv/
+env/
+ENV/
+
+# Base de datos y datos sensibles
+*.db
+*.sqlite3
+data/
+*.env
+ventas.db
+
+# Archivos temporales
+temp/
+*.tmp
+*.log
+
+# Archivos de salida
+output/*.pdf
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Docker
+.dockerignore

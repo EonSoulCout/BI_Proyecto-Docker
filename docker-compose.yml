@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+  caravana-bi:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: caravana-bi-app
+    ports:
+      - "8501:8501"
+    volumes:
+      # Montar el código de la aplicación para desarrollo (opcional, comentar en producción)
+      - ./app:/app/app
+      # Montar directorio de salida para reportes PDF
+      - ./output:/app/output
+      # Montar directorio temporal
+      - ./temp:/app/temp
+      # Montar directorio de base de datos (PERSISTENTE)
+      - ./data:/app/data
+    environment:
+      - PYTHONUNBUFFERED=1
+      - TZ=America/Guayaquil
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8501/_stcore/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - caravana-network
+
+networks:
+  caravana-network:
+    driver: bridge
