@@ -242,5 +242,3 @@ C\_BI/
 
 
 
-MIT License
-
